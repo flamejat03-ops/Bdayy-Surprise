@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Memories 💖</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #000;
+            font-family: 'Poppins', sans-serif;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+        }
+
+        /* background */
+        .bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: url("photo1.jpg") center/cover no-repeat;
+            filter: blur(15px) brightness(0.5);
+            z-index: -2;
+        }
+
+        /* rain */
+        .rain {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .drop {
+            position: absolute;
+            width: 2px;
+            height: 12px;
+            background: rgba(255,255,255,0.3);
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh); }
+        }
+
+        /* section = 1 screen */
+        .section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            scroll-snap-align: start;
+        }
+
+        /* each image */
+        .photo {
+            flex: 1;
+            margin: 5px;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* no crop */
+            background: black;
+        }
+
+        /* button */
+        .nextBtn {
+            position: fixed;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            background: #ff4d88;
+            color: white;
+            z-index: 10;
+            cursor: pointer;
+        }
+
+        /* teddy */
+        .teddy {
+            position: fixed;
+            bottom: 10px;
+            right: 15px;
+            font-size: 50px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="bg" id="bg"></div>
+<div class="rain" id="rain"></div>
+
+<div id="container"></div>
+
+<button class="nextBtn" onclick="next()">Next 🎁</button>
+<div class="teddy">🧸</div>
+
+<script>
+    let images = [
+        "photo1.jpg",
+        "photo2.jpg",
+        "photo3.jpg",
+        "photo4.jpg",
+        "photo5.jpg",
+        "photo6.jpg"
+    ];
+
+    let container = document.getElementById("container");
+
+    // 👉 2 photos per screen
+    for (let i = 0; i < images.length; i += 2) {
+        let section = document.createElement("div");
+        section.className = "section";
+
+        for (let j = i; j < i + 2 && j < images.length; j++) {
+            let div = document.createElement("div");
+            div.className = "photo";
+
+            let img = document.createElement("img");
+            img.src = images[j];
+
+            div.appendChild(img);
+            section.appendChild(div);
+        }
+
+        container.appendChild(section);
+    }
+
+    // background change
+    let i = 0;
+    let bg = document.getElementById("bg");
+
+    setInterval(() => {
+        i++;
+        if (i >= images.length) i = 0;
+        bg.style.backgroundImage = `url(${images[i]})`;
+    }, 3000);
+
+    function next() {
+        window.location.href = "step4.html";
+    }
+
+    // rain
+    let rain = document.getElementById("rain");
+
+    function createRain() {
+        let drop = document.createElement("div");
+        drop.classList.add("drop");
+
+        drop.style.left = Math.random() * 100 + "vw";
+        drop.style.animationDuration = (0.5 + Math.random()) + "s";
+
+        rain.appendChild(drop);
+
+        setTimeout(() => drop.remove(), 2000);
+    }
+
+    setInterval(createRain, 80);
+</script>
+
+</body>
+</html>

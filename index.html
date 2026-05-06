@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Surprise 🎁</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffd6e0, #ffe9f0);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        .box {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #ff4d88;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .yes {
+            background: #ff4d88;
+            color: white;
+        }
+
+        .no {
+            background: #ddd;
+            position: relative;
+        }
+
+        /* Teddy animation */
+        .teddy {
+            position: absolute;
+            bottom: 0;
+            left: 20px;
+            font-size: 60px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>Are you ready for surprise? 🎁</h1>
+
+    <!-- ✅ YES BUTTON (IMPORTANT) -->
+    <button class="yes" onclick="next()">Yes 💖</button>
+
+    <!-- 😂 NO BUTTON (funny) -->
+    <button class="no" onmouseover="moveBtn(this)">No 😜</button>
+</div>
+
+<div class="teddy">🧸</div>
+
+<script>
+    // 👉 YES click → step2 open
+    function next() {
+        window.location.href = "step2.html";
+    }
+
+    // 😂 NO button bhagega
+    function moveBtn(btn) {
+        btn.style.position = "absolute";
+        btn.style.top = Math.random() * 80 + "%";
+        btn.style.left = Math.random() * 80 + "%";
+    }
+</script>
+
+</body>
+</html>

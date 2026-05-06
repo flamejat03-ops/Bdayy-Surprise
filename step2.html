@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hmm 😏</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: url("bg.jpg") no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        .box {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 35px;
+            border-radius: 20px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 0 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #ff3385;
+        }
+
+        p {
+            color: #333;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .next {
+            background: #ff4d88;
+            color: white;
+        }
+
+        .tease {
+            background: #eee;
+        }
+
+        /* teddy */
+        .teddy {
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+            font-size: 60px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* hearts */
+        .heart {
+            position: absolute;
+            color: pink;
+            animation: float 5s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-800px); }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>Wait wait 😜</h1>
+    <p id="text">Itna jaldi kya hai... ready ho na? 😏</p>
+
+    <button class="next" onclick="next()">Haan jaldi dikha 😄</button>
+    <button class="tease" onclick="changeText()">Nahi suspense chahiye 😆</button>
+</div>
+
+<div class="teddy">🧸</div>
+
+<script>
+    function next() {
+        window.location.href = "step3.html";
+    }
+
+    function changeText() {
+        let messages = [
+            "Accha ji 😏 thoda patience bhi rakh lo",
+            "Itni curiosity... cute hai 😄",
+            "Bas bas aa raha hai surprise 😆",
+            "Zyada wait karaya to gussa ho jaogi kya? 😜"
+        ];
+        let random = Math.floor(Math.random() * messages.length);
+        document.getElementById("text").innerHTML = messages[random];
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+    }
+
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
